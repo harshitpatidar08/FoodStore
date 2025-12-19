@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+
+<div class="container py-5">
+  <h1 class="text-center mb-5 fw-bold text-primary-emphasis">All Orders (Admin Panel) 📦</h1>
+
+  <% if (!orders || orders.length === 0) { %>
+    <div class="alert alert-light text-center">No orders found.</div>
+  <% } else { %>
+    <% orders.forEach(order => { %>
+      <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Order ID: <%= order._id %></h5>
+          <p>Date: <%= new Date(order.createdAt).toLocaleString() %></p>
+
+          <ul>
+            <% if (order.items && order.items.length) { %>
+              <% order.items.forEach(i => { %>
+                <li><%= i.menuItemId ? i.menuItemId.name : 'Item' %> × <%= i.quantity %></li>
+              <% }) %>
+            <% } %>
+          </ul>
+
+          <p><strong>Subtotal:</strong> ₹<%= order.totalAmount %></p>
+          <p><strong>Final Amount:</strong> ₹<%= order.finalAmount %></p>
+          <p><strong>Payment Method:</strong> <%= order.paymentMethod %></p>
+          <p><strong>Status:</strong> 
+            <span class="badge bg-info text-dark"><%= order.status %></span>
+          </p>
+
+          <!-- ✅ The Update Form -->
+          <form action="/admin/order/<%= order._id %>" method="POST" class="d-inline">
+            <select name="status" class="form-select form-select-sm d-inline w-auto">
+              <option value="Pending" <%= order.status === "Pending" ? "selected" : "" %>>Pending</option>
+              <option value="Preparing" <%= order.status === "Preparing" ? "selected" : "" %>>Preparing</option>
+              <option value="Out for Delivery" <%= order.status === "Out for Delivery" ? "selected" : "" %>>Out for Delivery</option>
+              <option value="Delivered" <%= order.status === "Delivered" ? "selected" : "" %>>Delivered</option>
+               <option value="Cancelled" <%= order.status === "Cancelled" ? "selected" : "" %>>Cancelled</option>
+            </select>
+            <button type="submit" class="btn btn-sm btn-success ms-2">Change</button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

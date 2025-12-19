@@ -1,0 +1,193 @@
+<%- include('partials/header') %>
+
+<style>
+    /* Use Inter font for a modern, professional look */
+    * {
+        font-family: 'Inter', sans-serif !important;
+        box-sizing: border-box;
+    }
+
+    /* Primary Color Palette - LIGHT BLACK GRADIENT (Charcoal/Teal) */
+    :root {
+        --primary-deep: #080c15ff; /* Very Dark Charcoal/Near Black */
+        --primary-light: #2D3748; /* Dark Slate for Gradient Effect */
+        --accent-green: #14B8A6; /* Bright Teal Accent (Kept for Pop) */
+        --background-light: #F9FAFB; /* Off-White Background for Sections */
+    }
+
+    /* ===== HERO SECTION (Now uses Background Image with reduced Overlay) ===== */
+  .hero-section {
+    position: relative;
+    height: 85vh;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1rem;
+    text-align: center;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+    background: url('https://c8.alamy.com/comp/2K0Y965/analyst-working-on-business-analytics-dashboard-with-kpi-charts-and-metrics-to-analyze-data-and-create-insight-reports-for-executives-and-strategical-2K0Y965.jpg') center center no-repeat;
+    background-size: cover;
+}
+
+    
+
+    /* Dark Overlay - REDUCED OPACITY for a clearer image */
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        /* Lower opacity (40%) to increase image visibility */
+        background-color: rgba(26, 32, 44, 0.40); 
+        z-index: 1;
+        border-bottom-left-radius: 30px;
+        border-bottom-right-radius: 30px;
+    }
+
+    /* Ensure content is above the overlay */
+    .hero-content {
+        position: relative;
+        z-index: 2; 
+    }
+    
+    /* Focused H1 Styling for HIGH CONTRAST */
+    .hero-content h1 {
+        font-size: clamp(2rem, 5vw, 4rem); 
+        margin-bottom: 0; 
+        font-weight: 800;
+        letter-spacing: -1px;
+        /* Strong text shadow for maximum readability over a detailed background */
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+
+    /* Primary Call to Action Button - (Kept styles for other sections below) */
+    .btn-primary-cta {
+        background-color: var(--accent-green); /* Teal */
+        border-color: var(--accent-green);
+        color: white;
+        padding: 0.8rem 2.5rem;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(20, 184, 166, 0.4); 
+    }
+
+    .btn-primary-cta:hover {
+        background-color: #0d9488; /* Darker Teal */
+        border-color: #0d9488;
+        transform: translateY(-2px);
+    }
+
+    /* ===== FEATURE SECTION (Uses Bootstrap Grid and Cards) ===== */
+    .feature-section {
+        background-color: var(--background-light); /* Off-White Background */
+        padding: 80px 10%;
+    }
+
+    .feature-section h2 {
+        font-size: 2.5rem;
+        margin-bottom: 25px;
+        font-weight: 700;
+        color: var(--primary-deep); /* Dark Charcoal text */
+    }
+
+    .feature-card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+        height: 100%;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .feature-icon {
+        color: var(--accent-green); /* Teal Icons */
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    /* ===== CONTACT & FOOTER ===== */
+    .contact-section {
+        padding: 60px 10%;
+    }
+
+ 
+</style>
+
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="text-white">
+            “Discover and Manage Restaurants Seamlessly”
+        </h1>
+    </div>
+</div>
+
+---
+
+<section class="feature-section" id="features">
+    <h2 class="text-center mb-5">Built for Modern Restaurants</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="feature-card">
+                <i class="bi bi-speedometer2 feature-icon"></i>
+                <h4 class="fw-bold text-dark">Efficient Ordering</h4>
+                <p class="text-muted">Manage dine-in, takeout, and delivery orders from a single, intuitive dashboard to minimize errors and maximize throughput.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <i class="bi bi-book-half feature-icon"></i>
+                <h4 class="fw-bold text-dark">Dynamic Menu Updates</h4>
+                <p class="text-muted">Instantly update prices, availability, and item details across all channels without waiting. Keep your menu fresh and accurate.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <i class="bi bi-bar-chart-line-fill feature-icon"></i>
+                <h4 class="fw-bold text-dark">Performance Insights</h4>
+                <p class="text-muted">Access clear analytics on your top-selling dishes, peak hours, and customer trends to drive profitable business decisions.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+---
+
+<section class="contact-section text-center bg-white" id="contact">
+    <h2 class="fw-bold text-dark mb-4">Ready to Elevate Your Business?</h2>
+    <p class="lead mb-4 text-muted">Get in touch with our team to see a personalized demo of Restaurant Handler.</p>
+
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-4 mb-3">
+            <div class="p-3 border rounded-3 text-start">
+                <i class="bi bi-envelope-fill text-muted me-2"></i> 
+                <strong>Email:</strong> support@restauranthandler.com
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="p-3 border rounded-3 text-start">
+                <i class="bi bi-telephone-fill text-muted me-2"></i> 
+                <strong>Phone:</strong> +91 98765 43210
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<%- include('partials/footer') %>

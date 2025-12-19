@@ -1,0 +1,55 @@
+<%- include('partials/header') %> 
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+  <div class="container-fluid container">
+    
+    <a class="navbar-brand" href="/" style="font-weight: 800; font-size: 1.6rem; letter-spacing: -0.5px;">
+        <i class="fas fa-hand-holding-box me-1 text-secondary"></i>
+        <span class="text-primary" style="font-weight: 900;">Restaurant</span>Handler
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavContent" 
+      aria-controls="navbarNavContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNavContent">
+      
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center"> 
+        
+        <li class="nav-item">
+          <a class="nav-link fw-semibold mx-2 text-primary" aria-current="page" href="/">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fw-semibold mx-2 text-dark" href="/restaurants">Restaurants</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fw-semibold mx-2 text-dark" href="/cart">
+              <i class="fas fa-shopping-cart me-1"></i> Cart
+          </a>
+        </li>
+        
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle fw-semibold text-dark" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-ellipsis-h"></i> More
+          </a>
+          <ul class="dropdown-menu shadow-lg border-0 rounded-3" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item fw-medium" href="/about"><i class="fas fa-info-circle me-2"></i> About Us</a></li>
+            <li><a class="dropdown-item" href="/contact"><i class="fas fa-headset me-2"></i> Contact</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-muted" href="#"><i class="fas fa-cogs me-2"></i> Settings</a></li>
+          </ul>
+        </li>
+      </ul>
+      
+      <div class="d-flex ms-lg-3">
+          <a href="/login" class="btn btn-outline-primary fw-bold rounded-pill px-4 me-2">
+              <i class="fas fa-sign-in-alt me-1"></i> Login
+          </a>
+          <a href="/register" class="btn btn-primary fw-bold rounded-pill px-4 shadow-sm">
+              <i class="fas fa-user-plus me-1"></i> Register
+          </a>
+      </div>
+    </div>
+  </div>
+</nav>

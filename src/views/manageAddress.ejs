@@ -1,0 +1,169 @@
+<%- include('partials/header') %>
+
+<style>
+    /* Custom Styles mimicking Flipkart's clean, modern look */
+    :root {
+        --fk-blue: #2874F0;
+        --fk-light-gray: #F0F5FF;
+        --fk-text-gray: #5A5A5A;
+    }
+
+    /* General Body Background */
+    .bg-light-fk {
+        background-color: var(--fk-light-gray) !important;
+    }
+
+    /* Main Address Card */
+    .address-card-fk {
+        border-radius: 0.25rem; /* Less rounded, flat design */
+        box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.1);
+        border: 1px solid #e0e0e0;
+    }
+
+    /* Form Font Size and Style */
+    .form-control, .form-label {
+        font-size: 0.85rem !important; /* Smaller font for form inputs and labels */
+    }
+    
+    .form-label {
+        font-weight: 500;
+        color: var(--fk-text-gray);
+        margin-bottom: 0.1rem; /* Closer to the input */
+    }
+
+    /* Input Focus Border */
+    .form-control:focus {
+        border-color: var(--fk-blue);
+        box-shadow: 0 0 0 0.05rem var(--fk-blue);
+    }
+
+    /* Primary Button (Save) */
+    .btn-primary-fk {
+        background-color: var(--fk-blue);
+        border-color: var(--fk-blue);
+        font-weight: 600;
+        padding: 0.75rem 3.5rem; /* Larger and wider button */
+        border-radius: 0.15rem;
+    }
+    
+    .btn-primary-fk:hover {
+        background-color: #1a56b6; /* Slightly darker blue on hover */
+        border-color: #1a56b6;
+    }
+
+    /* Cancel Button */
+    .btn-outline-secondary-fk {
+        color: var(--fk-text-gray);
+        border-color: #e0e0e0;
+        font-weight: 500;
+        padding: 0.75rem 3.5rem;
+        border-radius: 0.15rem;
+    }
+
+    /* Address Type Radio Buttons */
+    .address-type-group .btn {
+        font-size: 0.8rem;
+        padding: 0.4rem 1rem;
+    }
+    
+    .address-type-group .btn-outline-primary {
+        border-color: #e0e0e0;
+        color: #5A5A5A;
+    }
+    
+    .address-type-group .btn-check:checked + .btn-outline-primary {
+        background-color: var(--fk-light-gray);
+        color: var(--fk-blue);
+        border-color: var(--fk-blue);
+        box-shadow: 0 0 0 1px var(--fk-blue) inset;
+    }
+
+</style>
+
+<div class="container-fluid bg-light-fk py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="bg-white address-card-fk p-4">
+                <h4 class="fw-bold mb-4">EDIT ADDRESS</h4>
+                
+                <form action="/user/save-address" method="POST">
+                    <div class="row g-3">
+                        
+                        <div class="col-md-6">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" name="name" class="form-control"
+                                value="<%= userAddress ? userAddress.name : user.name %>" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">10-digit Mobile Number</label>
+                            <input type="text" name="mobile" maxlength="10" class="form-control"
+                                value="<%= userAddress ? userAddress.mobile : '' %>" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Pincode</label>
+                            <input type="text" name="pincode" maxlength="6" class="form-control"
+                                value="<%= userAddress ? userAddress.pincode : '' %>" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Locality</label>
+                            <input type="text" name="locality" class="form-control"
+                                value="<%= userAddress ? userAddress.locality : '' %>" required>
+                        </div>
+                        
+                        <div class="col-12">
+                            <label class="form-label">Address (House No., Building Name)</label>
+                            <input type="text" name="addressLine" class="form-control"
+                                value="<%= userAddress ? userAddress.addressLine : '' %>" required>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Road name, Area, Colony</label>
+                            <input type="text" name="landmark" class="form-control"
+                                value="<%= userAddress ? userAddress.landmark : '' %>" placeholder="Optional for better delivery">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">City/District/Town</label>
+                            <input type="text" name="city" class="form-control"
+                                value="<%= userAddress ? userAddress.city : '' %>" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">State</label>
+                            <input type="text" name="state" class="form-control"
+                                value="<%= userAddress ? userAddress.state : '' %>" required>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Alternate Phone <span class="text-muted">(Optional)</span></label>
+                            <input type="text" name="altPhone" maxlength="10" class="form-control"
+                                value="<%= userAddress ? userAddress.altPhone : '' %>" placeholder="Optional">
+                        </div>
+
+                        <div class="col-12 mt-3">
+                            <label class="form-label">Address Type</label><br>
+                            <div class="btn-group address-type-group" role="group">
+                                <input type="radio" class="btn-check" name="addressType" id="addressTypeHome" value="Home"
+                                    <%= userAddress && userAddress.addressType === 'Home' ? 'checked' : '' %>>
+                                <label class="btn btn-outline-primary" for="addressTypeHome">Home</label>
+
+                                <input type="radio" class="btn-check" name="addressType" id="addressTypeWork" value="Work"
+                                    <%= userAddress && userAddress.addressType === 'Work' ? 'checked' : '' %>>
+                                <label class="btn btn-outline-primary" for="addressTypeWork">Work</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3">
+                        <button type="submit" class="btn btn-primary-fk fw-bold">SAVE</button>
+                        </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

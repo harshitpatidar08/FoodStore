@@ -1,0 +1,409 @@
+<%- include('partials/header') %>
+
+<style>
+  :root {
+    --primary-green: #198754;
+    --primary-green-hover: #0f6d44;
+    --text-dark: #2d2d2d;
+    --text-gray: #666666;
+    --border-dark: #bfbfbf;
+    --shadow-dark: rgba(0, 0, 0, 0.12);
+  }
+
+  body {
+    background-color: #fff7f2;
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+    animation: fadeInBody 0.6s ease-out;
+  }
+
+  @keyframes fadeInBody {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .checkout-container {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 3rem 1.5rem;
+    background: #fff7f2;
+    border-radius: 15px;
+    border: 1px solid var(--border-dark);
+    box-shadow: 0 6px 20px var(--shadow-dark);
+    animation: fadeUp 0.8s ease-out;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .page-title {
+    font-size: 2rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--primary-green);
+    margin-bottom: 3rem;
+    position: relative;
+  }
+
+  .page-title::after {
+    content: "";
+    position: absolute;
+    width: 80px;
+    height: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -12px;
+    background: var(--primary-green);
+    border-radius: 3px;
+  }
+
+  /* === Product Table === */
+  .cart-table {
+    background: #e6f4ea;
+    border: 1px solid var(--border-dark);
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+  }
+
+  .cart-table:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .cart-table thead {
+    background: var(--primary-green);
+    color: #fff;
+  }
+
+  .cart-table th {
+    padding: 1rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+  }
+
+  .cart-table td {
+    padding: 1.2rem;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .product-image {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+    transition: transform 0.3s ease;
+  }
+
+  .product-image:hover { transform: scale(1.05); }
+
+  .quantity-display {
+    background: #fff;
+    border: 1px solid var(--border-dark);
+    border-radius: 4px;
+    padding: 0.5rem 1rem;
+    display: inline-block;
+    min-width: 50px;
+    text-align: center;
+  }
+
+  /* === Coupon Section === */
+  .coupon-section {
+    background: #f3e8ff;
+    border: 1px solid var(--border-dark);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: all 0.4s ease;
+  }
+
+  .coupon-section:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  }
+
+  .coupon-input-group {
+    display: flex;
+    gap: 1rem;
+    max-width: 420px;
+  }
+
+  .coupon-input {
+    flex: 1;
+    border: 1px solid var(--border-dark);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+  }
+
+  .coupon-input:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.15);
+    outline: none;
+  }
+
+  .btn-apply-coupon {
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: 50px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn-apply-coupon:hover {
+    background: var(--primary-green-hover);
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(25, 135, 84, 0.35);
+  }
+
+  /* === Form Section === */
+  .form-section {
+    background: #fff2e6;
+    border: 1px solid var(--border-dark);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: all 0.4s ease;
+  }
+
+  .form-section:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  }
+
+  .form-section-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--primary-green);
+    margin-bottom: 1.25rem;
+  }
+
+  .form-control-clean,
+  .form-select-clean {
+    border: 1px solid var(--border-dark);
+    border-radius: 6px;
+    padding: 0.875rem 1rem;
+    width: 100%;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+  }
+
+  .form-control-clean:focus,
+  .form-select-clean:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.15);
+  }
+
+  /* === Cart Totals === */
+  .cart-totals-section { max-width: 450px; margin-left: auto; }
+
+  .cart-totals {
+    background: #e6f7ff;
+    border: 1px solid var(--border-dark);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+  }
+
+  .cart-totals:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+  }
+
+  .cart-totals-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary-green);
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--primary-green);
+    padding-bottom: 0.8rem;
+  }
+
+  .totals-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.6rem 0;
+    font-size: 0.95rem;
+  }
+
+  .totals-row.total {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--primary-green);
+    margin-top: 1rem;
+    border-top: 1px solid var(--border-dark);
+    padding-top: 1rem;
+  }
+
+  /* === Checkout Button === */
+  .btn-checkout {
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    width: 100%;
+    margin-top: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn-checkout:hover {
+    background: var(--primary-green-hover);
+    transform: scale(1.03);
+    box-shadow: 0 8px 22px rgba(25, 135, 84, 0.35);
+  }
+
+  /* === Empty Cart === */
+  .empty-cart-message {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: #e6f4ea;
+    border: 1px solid var(--border-dark);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    animation: fadeUp 0.8s ease-out;
+  }
+
+  .empty-cart-message h3 { color: var(--primary-green); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .checkout-container { padding: 1.5rem; }
+    .coupon-input-group { flex-direction: column; }
+    .cart-totals-section { max-width: 100%; margin-top: 2rem; }
+  }
+</style>
+
+<div class="container checkout-container">
+  <h1 class="page-title">Checkout</h1>
+
+  <% if (!cart || !cart.items || cart.items.length === 0) { %>
+    <div class="empty-cart-message">
+      <h3>Your cart is empty</h3>
+      <p class="text-muted mt-2">Please add items before checking out.</p>
+    </div>
+  <% } else { %>
+
+    <div class="cart-table">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th class="text-end">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% cart.items.forEach(item => { %>
+            <tr>
+              <td>
+                <div class="d-flex align-items-center gap-3">
+                  <img src="<%= item.menuItemId.image %>" alt="<%= item.menuItemId.name %>" class="product-image">
+                  <span class="product-name"><%= item.menuItemId.name %></span>
+                </div>
+              </td>
+              <td>₹<%= item.menuItemId.price.toFixed(2) %></td>
+              <td><span class="quantity-display"><%= item.quantity %></span></td>
+              <td class="text-end">₹<%= (item.menuItemId.price * item.quantity).toFixed(2) %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="coupon-section">
+      <form action="/cart/checkout/apply-coupon" method="POST">
+        <div class="coupon-input-group">
+          <input type="text" class="coupon-input" name="couponCode" placeholder="Coupon code" value="<%= cart.appliedCoupon || '' %>">
+          <button type="submit" class="btn-apply-coupon">Apply coupon</button>
+        </div>
+        <% if (cart.couponMessage) { %>
+          <div class="alert <%= cart.couponSuccess ? 'alert-success-clean' : 'alert-danger-clean' %> alert-clean mt-3">
+            <%= cart.couponMessage %>
+          </div>
+        <% } %>
+      </form>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <div class="form-section">
+          <h3 class="form-section-title">Delivery Address</h3>
+          <form action="/cart/checkout" method="POST">
+            <div class="mb-4">
+              <textarea class="form-control-clean" id="address" name="address" rows="4" placeholder="Enter your full delivery address" required><% if (prefillAddress && prefillAddress.length > 0) { %><%= prefillAddress.map(addr => `${addr.name}, ${addr.locality}, ${addr.addressLine}, ${addr.city}, ${addr.state}, ${addr.pincode}`).join('\n\n') %><% } else { %><%= '' %><% } %></textarea>
+            </div>
+
+            <h3 class="form-section-title mt-4">Payment Method</h3>
+            <div class="mb-4">
+              <select class="form-select-clean" name="paymentMethod" required>
+                <option value="" disabled selected>Select payment method</option>
+                <option value="COD" <%= selectedPayment==='COD' ? 'selected' : '' %>>Cash on Delivery</option>
+                <option value="Online" <%= selectedPayment==='Online' ? 'selected' : '' %>>Pay Online</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn-checkout">Proceed to checkout</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="cart-totals-section">
+          <div class="cart-totals">
+            <h3 class="cart-totals-title">Cart totals</h3>
+            <div class="totals-row subtotal">
+              <span>Subtotal</span>
+              <span>₹<%= cart.totalAmount.toFixed(2) %></span>
+            </div>
+
+            <% if (cart.discountAmount && cart.discountAmount > 0) { %>
+              <div class="totals-row">
+                <span>Discount</span>
+                <span>-₹<%= cart.discountAmount.toFixed(2) %></span>
+              </div>
+            <% } %>
+
+            <div class="totals-row shipping">
+              <span>Shipping</span>
+              <div class="text-end">
+                <div class="shipping-price">Flat rate: ₹5.00</div>
+              </div>
+            </div>
+
+            <% const grandTotal = cart.discountAmount ? cart.totalAmount - cart.discountAmount + 5.00 : cart.totalAmount + 5.00; %>
+            <div class="totals-row total">
+              <span>Total</span>
+              <span>₹<%= grandTotal.toFixed(2) %></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

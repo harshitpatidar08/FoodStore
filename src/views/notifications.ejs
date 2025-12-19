@@ -1,0 +1,94 @@
+<%- include('partials/header') %>
+
+<style>
+  /* Custom styles for a clean, professional blue aesthetic */
+  .pro-container {
+    background-color: #f5f8ff; /* Very light blue-tinted background */
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); /* Very light shadow */
+    padding: 30px;
+  }
+
+  .pro-title {
+    color: #0056b3; /* Deep, professional blue */
+    font-weight: 700;
+    font-size: 1.8rem;
+    text-align: center;
+    border-bottom: 3px solid #007bff; /* Primary blue underline */
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+  }
+
+  .pro-item {
+    background-color: #ffffff; /* Clean white card */
+    border: 1px solid #e0e6f0; /* Subtle light blue border */
+    border-radius: 8px;
+    margin-bottom: 12px;
+    padding: 15px 20px;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03); /* Subtle card shadow */
+  }
+
+  .pro-item:hover {
+    border-color: #007bff; /* Highlight border on hover */
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.1); /* Gentle blue shadow pop */
+    transform: translateY(-1px); /* Slight lift */
+  }
+
+  .pro-icon-container {
+    color: #007bff; /* Bootstrap primary blue for icons */
+    font-size: 1.1rem;
+    margin-right: 15px;
+    padding-top: 2px;
+  }
+
+  .pro-message {
+    font-size: 1rem;
+    color: #343a40; /* Dark gray for readability */
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .pro-time {
+    font-size: 0.8rem;
+    color: #6c757d;
+    white-space: nowrap;
+    margin-left: auto;
+    padding-top: 2px;
+  }
+
+  .no-notifications-pro {
+    background-color: #e9f0ff; /* Very light blue alert background */
+    border-radius: 8px;
+    padding: 20px;
+    color: #0056b3;
+    border: 1px solid #cce5ff;
+  }
+</style>
+
+<div class="container py-5" style="max-width: 680px;">
+  <div class="pro-container">
+    <h2 class="pro-title">
+      <i class="bi bi-bell-fill me-2"></i> notifications
+    </h2>
+
+    <% if (!notifications || notifications.length === 0) { %>
+      <div class="no-notifications-pro text-center">
+        <p class="mb-0 fs-5"><i class="bi bi-check-circle-fill me-2"></i> All notifications processed.</p>
+        <small>Your log is currently empty.</small>
+      </div>
+    <% } else { %>
+      <% notifications.forEach(n => { %>
+        <div class="d-flex pro-item align-items-start">
+          <div class="pro-icon-container">
+            <i class="bi bi-info-circle-fill"></i>
+          </div>
+          <span class="pro-message flex-grow-1"><%= n.message %></span>
+          <small class="pro-time"><%= new Date(n.createdAt).toLocaleString() %></small>
+        </div>
+      <% }) %>
+    <% } %>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

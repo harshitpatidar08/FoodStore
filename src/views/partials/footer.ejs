@@ -1,0 +1,127 @@
+<style>
+    /*
+     * --- CSS Custom Properties (Variables) ---
+     * NEW Palette: Deep Slate/Navy Charcoal with Rich Gold Accent
+     */
+    :root {
+        --color-dark-bg: #1B2430;     /* Deep Slate/Navy Charcoal */
+        --color-text-light: #F7F7F7;  /* Clean White */
+        --color-text-subtle: #A0AEC0; /* Subtle Grey */
+        --color-accent: #FFC300;      /* Rich Gold/Mustard Yellow */
+    }
+
+    /* Custom styles for the modern footer */
+    .app-footer {
+        background-color: var(--color-dark-bg);
+        color: var(--color-text-light);
+        padding-top: 4rem; /* Adjusted for a cleaner look */
+        padding-bottom: 2.5rem; /* Adjusted for a cleaner look */
+        border-top: 4px solid var(--color-accent); /* Subtle accent line */
+    }
+
+    .app-footer h5 {
+        color: var(--color-accent);
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+    }
+
+    .app-footer .footer-link {
+        color: var(--color-text-subtle);
+        text-decoration: none;
+        display: block;
+        padding: 0.3rem 0;
+        transition: color 0.3s, transform 0.2s;
+        font-size: 0.95rem;
+    }
+
+    .app-footer .footer-link:hover {
+        color: var(--color-text-light);
+        transform: translateX(5px);
+    }
+
+    .social-icon {
+        color: var(--color-text-subtle);
+        font-size: 1.5rem;
+        margin-right: 1.25rem;
+        transition: color 0.3s;
+    }
+
+    .social-icon:hover {
+        color: var(--color-accent);
+    }
+
+    /* Small text for copyright */
+    .copyright {
+        color: var(--color-text-subtle);
+        margin-top: 3rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 1.5rem;
+        font-size: 0.85rem;
+    }
+</style>
+<!-- Include Font Awesome for social media icons -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+<!-- ===== MODERN PROFESSIONAL FOOTER ===== -->
+<footer class="app-footer">
+    <div class="container">
+        <div class="row">
+
+            <!-- Column 1: Brand and Mission Statement -->
+            <div class="col-lg-4 col-md-6 mb-5 mb-lg-0">
+                <h3 class="fw-bold mb-3 text-white">Restaurant Handler</h3>
+                <p class="text-white-50 pe-lg-5">
+                    Streamlining operations and delighting diners. We connect taste, technology, and trust.
+                </p>
+                <p class="small text-white-50 mt-4">
+                    <i class="fas fa-map-marker-alt me-2"></i> 123 Food Street, Culinary City, CA 90210
+                </p>
+            </div>
+
+            <!-- Column 2: Quick Links -->
+            <div class="col-lg-2 col-md-6 mb-5 mb-lg-0">
+                <h5>Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="/" class="footer-link">Home</a></li>
+                    <li><a href="#" class="footer-link">Features</a></li>
+                    <li><a href="#" class="footer-link">Pricing</a></li>
+                    <li><a href="#" class="footer-link">Demo Request</a></li>
+                    <li><a href="#" class="footer-link">About Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Legal and Support -->
+            <div class="col-lg-3 col-md-6 mb-5 mb-lg-0">
+                <h5>Support & Legal</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="footer-link">Support Center</a></li>
+                    <li><a href="#" class="footer-link">Knowledge Base</a></li>
+                    <li><a href="#" class="footer-link">Privacy Policy</a></li>
+                    <li><a href="#" class="footer-link">Terms of Service</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Social Media and Contact -->
+            <div class="col-lg-3 col-md-6">
+                <h5>Connect With Us</h5>
+                <p class="small text-white-50">Follow our updates and get the latest news on food tech innovations.</p>
+
+                <div class="d-flex mt-3">
+                    <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright Row -->
+        <div class="row">
+            <div class="col-12 text-center">
+                <p class="copyright">
+                    &copy; <%= new Date().getFullYear() %> Restaurant Handler. All Rights Reserved.
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>

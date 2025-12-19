@@ -1,0 +1,136 @@
+<%- include('partials/header') %>
+
+<style>
+  body {
+    background-color: #f5f6fa;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* keep login section separated from navbar */
+  .login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 90px; /* avoids navbar overlap */
+    padding-bottom: 60px;
+  }
+
+  .login-card {
+    background: #fff;
+    display: flex;
+    flex-wrap: wrap; /* makes responsive */
+    width: 90%;
+    max-width: 950px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+  }
+
+  .login-left {
+    flex: 1 1 400px;
+    padding: 50px 45px;
+  }
+
+  .login-right {
+    flex: 1 1 400px;
+    /* Use the correct image path for the right panel background */
+    /* NOTE: You may need to verify this path on your server */
+    background: url('/pexels-ella-olsson-572949-1640777.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: #fff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    padding: 40px;
+  }
+
+  .login-right h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+  }
+  
+  /* Styling for form elements */
+  .form-control {
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  /* Styling for the Register button */
+  .btn-register {
+    /* Green color matching the screenshot button */
+    background-color: #00a884; 
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 12px;
+    color: #fff;
+    transition: opacity 0.2s;
+  }
+
+  .btn-register:hover {
+    opacity: 0.9;
+    color: #fff; /* Ensure text color stays white on hover */
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .login-right {
+      display: none; /* hides image on mobile */
+    }
+    .login-left {
+      padding: 35px 25px;
+    }
+    .login-wrapper {
+      padding-top: 100px;
+    }
+  }
+</style>
+
+<div class="login-wrapper">
+  <div class="login-card">
+    
+    <div class="login-left">
+      <h2 class="fw-bold mb-3">Join our restaurant family</h2>
+      <p class="text-muted mb-4">and manage your culinary experience effortlessly.</p>
+
+      <form action="/auth/register" method="POST">
+          
+        <div class="mb-3">
+          <label class="form-label fw-semibold" for="fullName">Full Name</label>
+          <input type="text" class="form-control" name="fullName" id="fullName" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold" for="email">Email Address</label>
+          <input type="email" class="form-control" name="email" id="email" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold" for="password">Password</label>
+          <input type="password" class="form-control" name="password" id="password" required>
+        </div>
+        
+        <div class="mb-4">
+          <label class="form-label fw-semibold" for="confirmPassword">Confirm Password</label>
+          <input type="password" class="form-control" name="confirmPassword" id="confirmPassword" required>
+        </div>
+
+        <button type="submit" class="btn btn-register w-100">Register</button>
+      </form>
+
+      <p class="text-center mt-3">
+        Already have an account? 
+        <a href="/auth/login" class="text-success fw-semibold">Login here</a>
+      </p>
+    </div>
+
+    <div class="login-right">
+      <h3>Crafting Culinary Excellence</h3>
+      <p>Experience a new way to manage your restaurant operations seamlessly.</p>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

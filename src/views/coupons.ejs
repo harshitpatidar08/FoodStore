@@ -1,0 +1,154 @@
+<%- include('partials/header') %>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #f0f4ff, #fefefe);
+    font-family: 'Poppins', sans-serif;
+  }
+
+  h2 {
+    color: #343a40;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .section-header p {
+    color: #6c757d;
+    font-size: 0.95rem;
+  }
+
+  /* Coupon Card */
+  .coupon-card {
+    border-radius: 15px;
+    border: 1px solid #e0e0e0;
+    background: #ffffff;
+    transition: all 0.3s ease;
+  }
+
+  .coupon-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px rgba(99, 102, 241, 0.15);
+  }
+
+  .coupon-code {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #3b3b3b;
+  }
+
+  .discount {
+    font-size: 0.95rem;
+    color: #6c757d;
+  }
+
+  /* Copy Button */
+  .btn-copy {
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border: none;
+    color: white;
+    transition: all 0.3s ease;
+  }
+
+  .btn-copy:hover {
+    transform: scale(1.07);
+    background: linear-gradient(90deg, #5a6fe0, #6b3fa0);
+  }
+
+  /* Back Button */
+  .btn-outline-primary {
+    border-radius: 25px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-color: #667eea;
+    color: #667eea;
+  }
+
+  .btn-outline-primary:hover {
+    background-color: #667eea;
+    color: white;
+    transform: scale(1.05);
+  }
+
+  /* Toast Notification */
+  .alert-copy {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    display: none;
+    z-index: 9999;
+    animation: fadeInOut 1.8s ease-in-out;
+  }
+
+  @keyframes fadeInOut {
+    0% { opacity: 0; transform: translateY(20px); }
+    15% { opacity: 1; transform: translateY(0); }
+    85% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(20px); }
+  }
+
+  @media (max-width: 768px) {
+    h2 {
+      font-size: 1.5rem;
+    }
+  }
+</style>
+
+<div class="container py-5">
+  <div class="section-header">
+    <h2>Available Coupons</h2>
+    <p>Use these exclusive offers to save more on your next order.</p>
+  </div>
+
+  <div class="row justify-content-center">
+    <% coupons.forEach(c => { %>
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card coupon-card shadow-sm p-3">
+          <div class="card-body text-center">
+            <h5 class="coupon-code"><%= c.code %></h5>
+            <p class="discount mb-2"><%= c.discount %></p>
+            <button class="btn-copy" onclick="copyCode('<%= c.code %>')">
+              Copy Code
+            </button>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+
+  <div class="text-center mt-4">
+    <a href="/user/profile" class="btn btn-outline-primary">
+      Back to Profile
+    </a>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="copyAlert" class="alert-copy">Coupon code copied!</div>
+
+<script>
+  function copyCode(code) {
+    navigator.clipboard.writeText(code).then(() => {
+      const alertBox = document.getElementById("copyAlert");
+      alertBox.style.display = "block";
+      setTimeout(() => {
+        alertBox.style.display = "none";
+      }, 1800);
+    });
+  }
+</script>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,36 @@
+<%- include('partials/header') %>
+
+<div class="container py-5">
+  <div class="card mx-auto" style="max-width:700px;">
+    <div class="card-body text-center">
+      <h2 class="mb-3 text-success">Order Confirmed ✔</h2>
+      <% if (message) { %><p class="lead"><%= message %></p><% } %>
+
+      <hr>
+
+      <h5>Order ID: <%= order._id %></h5>
+      <p><strong>Date:</strong> <%= new Date(order.createdAt).toLocaleString() %></p>
+
+      <ul class="list-unstyled text-start">
+        <% if (order.items && order.items.length) { %>
+          <% order.items.forEach(i => { %>
+            <li><%= i.menuItemId ? i.menuItemId.name : 'Item' %> × <%= i.quantity %></li>
+          <% }) %>
+        <% } %>
+      </ul>
+
+      <p><strong>Subtotal:</strong> ₹<%= order.totalAmount %></p>
+      <% if (order.discount && order.discount > 0) { %>
+        <p class="text-success"><strong>Discount:</strong> -₹<%= order.discount %></p>
+      <% } %>
+      <p class="fw-bold"><strong>Final Amount Paid:</strong> ₹<%= order.finalAmount %></p>
+
+      <p class="mt-3"><strong>Payment Method:</strong> <%= order.paymentMethod %></p>
+      <p><strong>Status:</strong> <%= order.status %></p>
+
+      <a href="/my-orders" class="btn btn-outline-primary mt-3">View My Orders</a>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

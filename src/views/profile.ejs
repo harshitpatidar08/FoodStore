@@ -1,0 +1,419 @@
+<%- include('partials/header') %>
+
+    <style>
+        /* 🌐 MODERN USER PROFILE DESIGN */
+        :root {
+            --primary-blue: #4c6ef5;
+            /* Softer blue tone */
+            --secondary-teal: #2bbbad;
+            /* Calm teal */
+            --success-green: #27ae60;
+            /* Elegant green */
+            --background-grey: #f3f4f8;
+            /* Softer grey background */
+            --card-bg: #ffffff;
+            --text-heading: #2c3e50;
+            --text-muted: #6c757d;
+            --border-color: #e6e8ef;
+        }
+
+        .profile-page {
+            background: linear-gradient(135deg, #f8faff, #f3f4f8);
+            min-height: 100vh;
+            color: var(--text-heading);
+        }
+
+        /* Heading Styles */
+        h1,
+        h2 {
+            letter-spacing: 0.5px;
+        }
+
+        .display-5 {
+            font-weight: 700;
+        }
+
+        .lead {
+            color: var(--text-muted);
+        }
+
+        /* Section Headings */
+        .section-heading {
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 1.8rem;
+            font-size: 1.7rem;
+            border-bottom: 3px solid var(--primary-blue);
+            display: inline-block;
+            padding-bottom: 0.6rem;
+        }
+
+        /* General Card Styling */
+        .info-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Statistic Cards */
+        .stat-card-title {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .stat-card-value {
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: var(--text-heading);
+            line-height: 1.2;
+        }
+
+        /* Table Styling */
+        .table {
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+
+        .table thead th {
+            background: var(--primary-blue);
+            color: white;
+            font-weight: 600;
+            border: none;
+            text-align: center;
+        }
+
+        .table tbody tr {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .table tbody tr:hover {
+            transform: scale(1.01);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.07);
+        }
+
+        .table td {
+            padding: 1rem 1.2rem;
+            vertical-align: middle;
+        }
+
+        .order-table-header {
+            background: var(--primary-blue);
+            color: #ffffff;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Buttons */
+        .btn-outline-primary {
+            border-radius: 25px;
+            font-weight: 500;
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--primary-blue);
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        .btn-outline-dark {
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-dark:hover {
+            background: #343a40;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .btn-danger {
+            border-radius: 25px;
+            font-weight: 500;
+            padding: 6px 16px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+            transform: scale(1.05);
+        }
+
+        /* Action Links Section */
+        .list-group-item {
+            border: none;
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.2s;
+        }
+
+        .list-group-item:hover {
+            background: #f9f9fc;
+        }
+
+        .action-link {
+            font-weight: 600;
+            color: var(--text-heading);
+        }
+
+        .action-link i {
+            font-size: 1.3rem;
+        }
+
+        /* Status Badges */
+        .status-badge-success {
+            background-color: var(--success-green);
+            color: #fff;
+            padding: 0.35em 0.9em;
+            border-radius: 50rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-badge-info {
+            background-color: var(--secondary-teal);
+            color: #fff;
+            padding: 0.35em 0.9em;
+            border-radius: 50rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Responsive Tweaks */
+        @media (max-width: 768px) {
+            .section-heading {
+                font-size: 1.4rem;
+            }
+
+            .stat-card-value {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+
+    <% const firstName = user?.fullName?.split(' ')[0] || "User";
+    const totalOrders = orders.length; 
+    const totalSpent = orders.reduce((sum, order) => sum + order.totalAmount, 0).toFixed(2);
+    const activeCoupons = 2; 
+%>
+
+<div class="container py-5 profile-page">
+
+    <div class="mb-5">
+        <h1 class="fw-bolder display-5 text-dark">
+            <i class="bi bi-person-circle text-primary me-3"></i> Hello, <%= firstName %>!
+        </h1>
+        <p class="lead text-muted">Manage your account, track orders, and view your spending history.</p>
+    </div>
+
+    <h2 class="section-heading">Account Summary</h2>
+    <div class="row g-4 mb-5">
+        
+        <div class="col-lg-4 col-md-6">
+            <div class="card info-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="stat-card-title mb-1">Total Orders Placed</p>
+                        <p class="stat-card-value text-primary"><%= totalOrders %></p>
+                    </div>
+                    <i class="bi bi-box-seam display-4 text-primary opacity-25"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card info-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="stat-card-title mb-1">Lifetime Value (Spent)</p>
+                        <p class="stat-card-value text-success">₹<%= totalSpent %></p>
+                    </div>
+                    <i class="bi bi-wallet2 display-4 text-success opacity-25"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-12">
+            <div class="card info-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="stat-card-title mb-1">Active Rewards/Coupons</p>
+                        <p class="stat-card-value text-secondary"><%= activeCoupons %></p>
+                    </div>
+                    <i class="bi bi-gift display-4 text-secondary opacity-25"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-heading">Account Management</h2>
+    <div class="card info-card p-0 mb-5">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between align-items-center action-link p-3">
+                <div>
+                    <i class="bi bi-person-vcard me-3 text-primary"></i>
+                    <strong>Personal Information</strong>
+                    <p class="mb-0 ms-4 small text-muted">Name: Name: <%= user?.name || "N/A" %>, Email: <%= user?.email || "N/A" %> %></p>
+                </div>
+                <a href="/user/settings" class="btn btn-sm btn-outline-primary">Edit Details <i class="bi bi-arrow-right"></i></a>
+            </li>
+            
+            <li class="list-group-item d-flex justify-content-between align-items-center action-link p-3">
+                <div>
+                    <i class="bi bi-geo-alt me-3 text-secondary-emphasis"></i>
+                    <strong>Manage Saved Addresses</strong>
+                </div>
+                <a href="/user/address" class="btn btn-sm btn-outline-dark">View & Add <i class="bi bi-arrow-right"></i></a>
+            </li>
+            
+            <li class="list-group-item d-flex justify-content-between align-items-center p-3">
+                <div>
+                    <i class="bi bi-box-arrow-right me-3 text-danger"></i>
+                    <strong>Secure Logout</strong>
+                </div>
+                <a href="/user/logout" class="btn btn-sm btn-danger">Sign Out</a>
+            </li>
+        </ul>
+    </div>
+
+    <h2 class="section-heading">Recent Orders</h2>
+    <div class="card info-card p-4">
+
+        <% if (orders.length === 0) { %>
+            <div class="text-center p-5 bg-light rounded-3">
+                <i class="bi bi-box-seam display-4 text-muted mb-3"></i>
+                <p class="lead text-muted">You haven' t placed any orders yet. Start your first!</p>
+        <a href="/restaurants" class="btn btn-lg btn-primary mt-3">Order Now</a>
+        </div>
+        <% } else { %>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle table-borderless">
+                    <thead>
+                        <tr>
+                            <th class="order-table-header">#</th>
+                            <th class="order-table-header">Order ID</th>
+                            <th class="order-table-header">Date</th>
+                            <th class="order-table-header">Total</th>
+                            <th class="order-table-header">Payment</th>
+                            <th class="order-table-header">Status</th>
+                            <th class="order-table-header text-end">Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% orders.slice(0, 5).forEach((order, index)=> { %>
+                            <tr id="order-<%= order._id %>">
+                                <td>
+                                    <%= index + 1 %>
+                                </td>
+
+                                <td class="small text-muted">
+                                    <%= order._id.toString().slice(0, 10) %>...
+                                </td>
+
+                                <td>
+                                    <%= new Date(order.createdAt).toLocaleDateString() %>
+                                </td>
+
+                                <td class="fw-bold">₹<%= order.totalAmount.toFixed(2) %>
+                                </td>
+
+                                <td>
+                                    <%= order.paymentMethod %>
+                                </td>
+
+                                <!-- STATUS COLUMN (NOW LIVE + DYNAMIC COLORS) -->
+                                <td class="order-status">
+                                    <% if(order.status==="Delivered" ) { %>
+                                        <span class="status-badge-success">
+                                            <i class="bi bi-check-circle-fill me-1"></i>
+                                            <%= order.status %>
+                                        </span>
+                                        <% } else if(order.status==="Cancelled" ) { %>
+                                            <span class="status-badge-danger">
+                                                <i class="bi bi-x-circle-fill me-1"></i>
+                                                <%= order.status %>
+                                            </span>
+                                            <% } else if(order.status==="Out for delivery" ) { %>
+                                                <span class="status-badge-warning">
+                                                    <i class="bi bi-truck me-1"></i>
+                                                    <%= order.status %>
+                                                </span>
+                                                <% } else if(order.status==="Preparing" ) { %>
+                                                    <span class="status-badge-info">
+                                                        <i class="bi bi-hourglass-split me-1"></i>
+                                                        <%= order.status %>
+                                                    </span>
+                                                    <% } else { %>
+                                                        <span class="status-badge-secondary">
+                                                            <i class="bi bi-clock-history me-1"></i>
+                                                            <%= order.status %>
+                                                        </span>
+                                                        <% } %>
+                                </td>
+
+                                <td class="text-end">
+                                    <a href="/order-track/<%= order._id %>"
+                                        class="btn btn-sm btn-outline-primary">Track</a>
+                                </td>
+                            </tr>
+                            <% }) %>
+                    </tbody>
+
+                </table>
+            </div>
+            <% if (orders.length> 5) { %>
+                <div class="text-center mt-4">
+                    <a href="/user/all-orders" class="btn btn-lg btn-outline-primary">View Full History <i
+                            class="bi bi-arrow-right"></i></a>
+                </div>
+                <% } %>
+                    <% } %>
+                        </div>
+                        </div>
+
+                        <script src="/socket.io/socket.io.js"></script>
+                        <script>
+                            const socket = io();
+
+                            socket.on("orderStatusUpdated", (data) => {
+                                const row = document.getElementById(`order-${data.orderId}`);
+                                if (!row) return;
+
+                                const statusCell = row.querySelector(".order-status");
+                                if (!statusCell) return;
+
+                                // Replace status HTML with new badge
+                                let badge = "";
+
+                                if (data.status === "Delivered") {
+                                    badge = `<span class="status-badge-success"><i class="bi bi-check-circle-fill me-1"></i>${data.status}</span>`;
+                                } else if (data.status === "Cancelled") {
+                                    badge = `<span class="status-badge-danger"><i class="bi bi-x-circle-fill me-1"></i>${data.status}</span>`;
+                                } else if (data.status === "Out for delivery") {
+                                    badge = `<span class="status-badge-warning"><i class="bi bi-truck me-1"></i>${data.status}</span>`;
+                                } else if (data.status === "Preparing") {
+                                    badge = `<span class="status-badge-info"><i class="bi bi-hourglass-split me-1"></i>${data.status}</span>`;
+                                } else {
+                                    badge = `<span class="status-badge-secondary"><i class="bi bi-clock-history me-1"></i>${data.status}</span>`;
+                                }
+
+                                statusCell.innerHTML = badge;
+                            });
+                        </script>
+
+
+                        <%- include('partials/footer') %>

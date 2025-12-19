@@ -1,0 +1,153 @@
+<%- include("partials/header") %>
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-lg border-0">
+        <div class="card-body p-5">
+
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="card-title fw-bold text-primary">📦 Order Tracking</h2>
+            <p class="text-muted small">Order ID: **#<%= order._id.toString().slice(0,8) %>...**</p>
+          </div>
+
+          <div class="alert alert-info py-3 text-center mb-5" role="alert">
+            <h4 class="alert-heading mb-0">Current Status: **<span id="status-text"><%= order.status %></span>**</h4>
+          </div>
+
+          <div class="timeline-container mb-5">
+            <ul class="timeline">
+              <li class="timeline-item" id="Pending-step">
+                <div class="timeline-point"></div>
+                <h6 class="timeline-title">Pending</h6>
+                <p class="timeline-description">Order received and is awaiting processing.</p>
+              </li>
+              <li class="timeline-item" id="Preparing-step">
+                <div class="timeline-point"></div>
+                <h6 class="timeline-title">Preparing</h6>
+                <p class="timeline-description">Your items are being prepared and packaged.</p>
+              </li>
+              <li class="timeline-item" id="Out for delivery-step">
+                <div class="timeline-point"></div>
+                <h6 class="timeline-title">Out for delivery</h6>
+                <p class="timeline-description">The order is dispatched and on its way to you.</p>
+              </li>
+              <li class="timeline-item" id="Delivered-step">
+                <div class="timeline-point"></div>
+                <h6 class="timeline-title">Delivered</h6>
+                <p class="timeline-description">Order successfully delivered.</p>
+              </li>
+              </ul>
+          </div>
+          
+          <% if (order.status === 'Cancelled') { %>
+            <div class="alert alert-danger text-center">
+                Your order has been cancelled.
+            </div>
+          <% } %>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .text-primary { color: #007bff !important; } /* A professional blue tone */
+
+  .timeline {
+    list-style: none;
+    padding: 0;
+    position: relative;
+  }
+
+  /* The main vertical line */
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 20px; /* Position the line */
+    width: 2px;
+    background-color: #dee2e6; /* Light gray line */
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 10px 0 20px 50px; /* Spacing for content */
+  }
+
+  /* The circular point on the line */
+  .timeline-point {
+    position: absolute;
+    top: 15px;
+    left: 12px;
+    width: 18px;
+    height: 18px;
+    background-color: #dee2e6; /* Default point color */
+    border-radius: 50%;
+    border: 3px solid #fff; /* White border for visual pop */
+    transition: background-color 0.3s;
+  }
+  
+  /* Highlighted/Active Step Styles */
+  .timeline-item.active .timeline-point {
+    background-color: #28a745; /* Green for success */
+    border-color: #c3e6cb;
+  }
+  
+  .timeline-item.active .timeline-title {
+      font-weight: bold;
+      color: #28a745; /* Match title color to point */
+  }
+  
+  .timeline-title {
+      margin-bottom: 2px;
+  }
+
+  .timeline-description {
+      font-size: 0.9rem;
+      color: #6c757d;
+  }
+</style>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+  const socket = io();
+  const orderId = "<%= order._id %>";
+  const steps = ["Pending", "Preparing", "Out for delivery", "Delivered"];
+
+  function highlight(status) {
+    // 1. Reset all steps
+    document.querySelectorAll(".timeline-item").forEach(s => s.classList.remove("active"));
+
+    // 2. Apply 'active' to the current and all preceding steps
+    const currentStatusIndex = steps.indexOf(status);
+
+    // Handle 'Cancelled' status specially
+    if (status === 'Cancelled') {
+        // You might want to visually indicate cancellation here, e.g., by changing the card border color.
+        // For this design, we just ensure no tracking steps are highlighted.
+        return; 
+    }
+
+    for (let i = 0; i <= currentStatusIndex; i++) {
+        const stepId = steps[i] + '-step';
+        const el = document.getElementById(stepId);
+        if (el) el.classList.add("active");
+    }
+  }
+
+  // Initial page load highlight
+  highlight("<%= order.status %>");
+
+  // Socket.io listener
+  socket.on("orderStatusUpdated", (data) => {
+    if (data.orderId === orderId) {
+      document.getElementById("status-text").innerText = data.status;
+      highlight(data.status);
+    }
+  });
+</script>
+
+<%- include("partials/footer") %>

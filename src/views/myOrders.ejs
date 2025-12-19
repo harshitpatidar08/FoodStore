@@ -1,0 +1,73 @@
+<%- include('partials/header') %>
+
+<div class="container py-5">
+  <h1 class="text-center mb-5 fw-bold text-primary-emphasis">My Orders 🛒</h1>
+
+  <% if (!orders || orders.length === 0) { %>
+    <div class="alert alert-light text-center">No orders placed yet.</div>
+  <% } else { %>
+    <% orders.forEach(order => { %>
+      <div class="card mb-4 shadow-sm border-0 rounded-4">
+        <div class="card-body">
+          <h5 class="card-title">Order ID: <%= order._id %></h5>
+          <p class="text-muted small">📅 <%= new Date(order.createdAt).toLocaleString() %></p>
+
+          <ul class="list-group mb-3">
+            <% if (order.items && order.items.length) { %>
+              <% order.items.forEach(i => { %>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  <span><%= i.menuItemId ? i.menuItemId.name : 'Item' %></span>
+                  <span>× <%= i.quantity %></span>
+                </li>
+              <% }) %>
+            <% } %>
+          </ul>
+
+          <p><strong>Total:</strong> ₹<%= order.totalAmount %></p>
+
+          <% if (order.discount && order.discount > 0) { %>
+            <p class="text-success"><strong>Discount:</strong> -₹<%= order.discount %></p>
+          <% } %>
+
+          <p class="fw-bold"><strong>Final Amount:</strong> ₹<%= order.finalAmount || order.totalAmount %></p>
+
+          <!-- ✅ FIXED FIELD NAME HERE -->
+          <p><strong>Status:</strong>
+            <span class="badge 
+              <%= order.status === 'Delivered' ? 'bg-success' : 
+                  order.status === 'Out for Delivery' ? 'bg-warning text-dark' : 
+                  order.status === 'Cancelled' ? 'bg-danger' : 
+                  'bg-secondary' %>">
+              <%= order.status %>
+            </span>
+          </p>
+        </div>
+      </div>
+    <% }) %>
+  <% } %>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+  const socket = io();
+
+  socket.on("orderStatusUpdated", data => {
+    // Find row of this order
+    const row = document.getElementById(`order-${data.orderId}`);
+
+    if (row) {
+      const statusCell = row.querySelector(".order-status");
+      statusCell.innerText = data.status;
+
+      // Optional: Update badge color
+      statusCell.className = "order-status badge " + 
+        (data.status === "Delivered" ? "bg-success" :
+         data.status === "Cancelled" ? "bg-danger" :
+         data.status === "Out for Delivery" ? "bg-info" :
+         data.status === "Preparing" ? "bg-warning" : "bg-secondary");
+    }
+  });
+</script>
+
+
+<%- include('partials/footer') %>

@@ -1,0 +1,78 @@
+<%- include('partials/header') %>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+:root {
+  --brand-primary: #007bff;
+  --brand-secondary: #00c9a7;
+  --surface-bg: #ffffff;
+  --text-heading: #212529;
+  --text-muted: #6c757d;
+  --glass-bg: rgba(255,255,255,0.9);
+}
+body { font-family: 'Inter', sans-serif; color: var(--text-heading); position: relative; overflow-x: hidden; }
+body::before {
+  content: '';
+  position: fixed; top:0; left:0; right:0; bottom:0; z-index:-1;
+  background: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1974&auto=format&fit=crop') no-repeat center center;
+  background-size: cover;
+  filter: blur(10px) brightness(0.95); transform: scale(1.02);
+}
+.dashboard-wrapper { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 60px 15px; }
+.dashboard-panel { width: 100%; max-width: 1200px; background: var(--glass-bg); backdrop-filter: blur(30px); border-radius: 24px; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 25px 50px rgba(0,0,0,0.1); padding: 3.5rem; }
+.dashboard-header { margin-bottom: 3.5rem; }
+.dashboard-header h1 { font-size:2.8rem; font-weight:800; color:var(--text-heading); border-left:6px solid var(--brand-secondary); padding-left:20px; line-height:1.2; }
+.dashboard-header .welcome-text { color: var(--brand-primary); }
+.dashboard-header p { font-size:1rem; color: var(--text-muted); margin-top:10px; }
+.action-card { text-decoration:none; display:flex; flex-direction:column; background-color:var(--surface-bg); border-radius:16px; padding:30px; height:100%; transition: transform 0.2s, box-shadow 0.2s; border:none; box-shadow:0 4px 15px rgba(0,0,0,0.08); }
+.action-card:hover { transform: translateY(-7px); box-shadow:0 15px 35px rgba(0,123,255,0.25); }
+.card-icon { font-size:2.5rem; margin-bottom:15px; color: var(--brand-secondary); transition: color 0.2s; }
+.action-card:hover .card-icon { color: var(--brand-primary); }
+.card-title { font-size:1.3rem; font-weight:700; color: var(--text-heading); margin-bottom:8px; }
+.card-description { font-size:0.9rem; color: var(--text-muted); flex-grow:1; }
+.col-lg-8 .action-card { background: linear-gradient(135deg, #e9ecef, var(--surface-bg)); padding:50px; align-items:flex-start; text-align:left; }
+.col-lg-8 .card-icon { font-size:4.5rem; margin-bottom:20px; color:var(--brand-primary); }
+@media(max-width:992px) { .dashboard-panel { padding:2rem; max-width:90%; } .dashboard-header h1 { font-size:2.2rem; } .col-lg-8, .col-lg-4 { margin-bottom:1rem; } }
+</style>
+
+<div class="dashboard-wrapper">
+  <div class="dashboard-panel">
+    <div class="dashboard-header">
+      <h1>Hello, <span class="welcome-text"><%= user.name %>!</span></h1>
+      <p>Welcome to your <b>Restaurant Management Hub</b>. Quick access to all key operations.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <a href="/restaurants" class="action-card">
+          <i class="bi bi-list-check card-icon"></i>
+          <h2 class="card-title">View All Listings</h2>
+          <p class="card-description">Access and review the complete list of restaurants. Search, filter, and sort all your critical data here.</p>
+        </a>
+      </div>
+      <div class="col-lg-4">
+        <div class="row g-4">
+          <div class="col-12">
+            <a href="/restaurants/add" class="action-card">
+              <i class="bi bi-plus-lg card-icon" style="color: var(--brand-primary);"></i>
+              <h3 class="card-title">Add New Listing</h3>
+              <p class="card-description">Quickly onboard a new restaurant to your platform.</p>
+            </a>
+          </div>
+          <div class="col-12">
+            <a href="/admin/analytics" class="action-card">
+              <i class="bi bi-graph-up-arrow card-icon" style="color: var(--brand-secondary);"></i>
+              <h3 class="card-title">Analytics & Reports</h3>
+              <p class="card-description">View performance metrics, sales data, and trend reports for all restaurants.</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
